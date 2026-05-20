@@ -10,182 +10,95 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* ===== SURF DESIGN SYSTEM — LIGHT THEME ===== */
     :root {
-      --bg: #FAF9F5;
-      --surface: #FFFFFF;
-      --t1: #1C1C1E;
-      --t2: #8A8985;
-      --t3: #C4C3BE;
-      --accent: #1A7AE6;
-      --accent-bg: rgba(26,122,230,.06);
-      --success: #2EBD52;
-      --success-bg: rgba(46,189,82,.06);
-      --danger: #E8453A;
-      --warning: #E89A0A;
+      --bg: #FAF9F5; --surface: #FFFFFF;
+      --t1: #1C1C1E; --t2: #8A8985; --t3: #C4C3BE;
+      --accent: #1A7AE6; --accent-bg: rgba(26,122,230,.06);
+      --success: #2EBD52; --success-bg: rgba(46,189,82,.06);
       --warning-bg: rgba(232,154,10,.06);
       --brd: rgba(40,35,20,.06);
-      --shadow: 0 1px 4px rgba(30,25,10,.03);
       --shadow-md: 0 4px 16px rgba(30,25,10,.06);
       --shadow-lg: 0 8px 32px rgba(30,25,10,.1);
       --font-ui: 'DM Sans', -apple-system, sans-serif;
       --font-display: 'Playfair Display', Georgia, serif;
       --ease: cubic-bezier(.22,1,.36,1);
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      font-family: var(--font-ui);
-      background: #ECEAE4;
-      color: var(--t1);
-      -webkit-tap-highlight-color: transparent;
-      -webkit-user-select: none;
-      user-select: none;
-      overflow: hidden;
-      height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      font-family: var(--font-ui); background: #ECEAE4; color: var(--t1);
+      -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+      overflow: hidden; height: 100dvh;
+      display: flex; align-items: center; justify-content: center;
     }
-
     .viewport {
-      width: 100%;
-      max-width: 420px;
-      height: 100dvh;
-      max-height: 820px;
-      background: var(--bg);
-      position: relative;
-      overflow: hidden;
-      box-shadow: var(--shadow-lg);
-      border-radius: 0;
+      width: 100%; max-width: 420px; height: 100dvh; max-height: 820px;
+      background: var(--bg); position: relative; overflow: hidden;
+      box-shadow: var(--shadow-lg); border-radius: 0;
     }
-    @media (min-width: 600px) {
-      .viewport { border-radius: 24px; height: 90dvh; }
-    }
+    @media (min-width: 600px) { .viewport { border-radius: 24px; height: 90dvh; } }
 
-    /* ===== PROGRESS BAR ===== */
     .progress-bar {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      gap: 3px;
-      padding: 12px 16px 0;
+      position: absolute; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; gap: 3px; padding: 12px 16px 0;
       background: linear-gradient(to bottom, rgba(250,249,245,.95) 60%, transparent);
     }
     .progress-item {
       flex: 1; height: 2.5px; border-radius: 100px;
-      background: rgba(40,35,20,.08);
-      transition: background .3s var(--ease);
+      background: rgba(40,35,20,.08); transition: background .3s var(--ease);
     }
     .progress-item.viewed { background: var(--t1); }
     .progress-item.active { background: var(--accent); }
-
     .counter {
-      position: absolute; top: 22px; right: 20px;
-      z-index: 101;
-      font-size: 10px; font-weight: 600;
-      color: var(--t3); letter-spacing: .5px; text-transform: uppercase;
+      position: absolute; top: 22px; right: 20px; z-index: 101;
+      font-size: 10px; font-weight: 600; color: var(--t3);
+      letter-spacing: .5px; text-transform: uppercase;
     }
 
-    /* ===== SLIDES ===== */
-    .slides-track {
-      display: flex; height: 100%;
-      transition: transform .45s var(--ease);
-    }
+    .slides-track { display: flex; height: 100%; transition: transform .45s var(--ease); }
     .slide {
       min-width: 100%; height: 100%;
       display: flex; flex-direction: column;
-      padding: 52px 20px 20px;
-      position: relative;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+      padding: 52px 20px 20px; position: relative;
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
     }
     .slide::-webkit-scrollbar { display: none; }
 
-    /* ===== NAV ZONES ===== */
-    .nav-zone {
-      position: absolute; top: 40px; bottom: 0;
-      z-index: 50; cursor: pointer;
-    }
+    .nav-zone { position: absolute; top: 40px; bottom: 0; z-index: 50; cursor: pointer; }
     .nav-zone.left { left: 0; width: 30%; }
     .nav-zone.right { right: 0; width: 70%; }
 
-    /* ===== TYPOGRAPHY ===== */
+    /* typography */
     .slide-tag {
       font-size: 9px; font-weight: 600; letter-spacing: .5px;
-      text-transform: uppercase; color: var(--accent);
-      margin-bottom: 8px; opacity: .8;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 8px; opacity: .8;
     }
     .slide-title {
-      font-family: var(--font-display);
-      font-size: 22px; font-weight: 500;
-      letter-spacing: -.3px; color: var(--t1);
-      line-height: 1.2; margin-bottom: 4px;
+      font-family: var(--font-display); font-size: 22px; font-weight: 500;
+      letter-spacing: -.3px; color: var(--t1); line-height: 1.2; margin-bottom: 4px;
     }
-    .slide-sub {
-      font-size: 13px; font-weight: 400;
-      color: var(--t2); margin-bottom: 16px; line-height: 1.4;
-    }
+    .slide-sub { font-size: 13px; color: var(--t2); margin-bottom: 16px; line-height: 1.4; }
 
-    /* ===== CARD ===== */
-    .card {
-      background: var(--surface);
-      border-radius: 12px; padding: 16px 16px 18px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--brd);
-      flex: 0 0 auto;
-      margin-bottom: 10px;
-    }
-    .card .kicker {
-      font-size: 9px; font-weight: 600; letter-spacing: .5px;
-      text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
-    }
-    .card .h1 {
-      font-family: var(--font-display);
-      font-size: 17px; font-weight: 500;
-      letter-spacing: -.2px; line-height: 1.3;
-      color: var(--t1); margin-bottom: 12px;
-    }
-    .card .lead {
-      font-size: 13px; font-weight: 400;
-      color: var(--t2); line-height: 1.5;
-    }
-    .card .lead strong { color: var(--t1); font-weight: 600; }
-
-    /* ===== MODULE CARD (activity slide) ===== */
+    /* module card */
     .mod-card {
-      background: var(--surface);
-      border-radius: 12px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--brd);
-      flex: 0 0 auto;
-      overflow: hidden;
+      background: var(--surface); border-radius: 12px;
+      box-shadow: var(--shadow-md); border: 1px solid var(--brd);
+      flex: 0 0 auto; overflow: hidden;
     }
-    .mod-header {
-      padding: 14px 16px 12px;
-      border-bottom: 1px solid var(--brd);
-    }
+    .mod-header { padding: 14px 16px 12px; border-bottom: 1px solid var(--brd); }
     .mod-audience {
       display: inline-flex; align-items: center; gap: 5px;
       font-size: 9px; font-weight: 600; letter-spacing: .4px;
       text-transform: uppercase; color: var(--accent);
-      background: var(--accent-bg);
-      padding: 3px 8px; border-radius: 100px;
-      margin-bottom: 8px;
+      background: var(--accent-bg); padding: 3px 8px; border-radius: 100px; margin-bottom: 8px;
     }
     .mod-title {
-      font-family: var(--font-display);
-      font-size: 16px; font-weight: 500;
-      line-height: 1.35; color: var(--t1);
-      letter-spacing: -.15px;
+      font-family: var(--font-display); font-size: 16px; font-weight: 500;
+      line-height: 1.35; color: var(--t1); letter-spacing: -.15px;
     }
     .mod-rows { padding: 0 16px; }
     .mod-row {
-      display: flex; align-items: flex-start;
-      gap: 10px; padding: 11px 0;
-      border-bottom: 1px solid var(--brd);
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 11px 0; border-bottom: 1px solid var(--brd);
     }
     .mod-row:last-child { border-bottom: none; }
     .mod-row-ic {
@@ -195,287 +108,137 @@
     }
     .ic-blue { background: var(--accent-bg); }
     .ic-green { background: var(--success-bg); }
-    .ic-orange { background: var(--warning-bg); }
     .mod-row-body { flex: 1; }
     .mod-row-label {
       font-size: 10px; font-weight: 600; letter-spacing: .3px;
-      text-transform: uppercase; color: var(--t3);
-      margin-bottom: 2px;
+      text-transform: uppercase; color: var(--t3); margin-bottom: 2px;
     }
-    .mod-row-value {
-      font-size: 13px; font-weight: 400;
-      color: var(--t1); line-height: 1.4;
-    }
-    .mod-row-value strong { font-weight: 600; }
-
-    /* ===== META CHIPS ===== */
+    .mod-row-value { font-size: 13px; color: var(--t1); line-height: 1.4; }
     .chips {
       display: flex; gap: 6px; flex-wrap: wrap;
-      padding: 12px 16px 14px;
-      border-top: 1px solid var(--brd);
+      padding: 12px 16px 14px; border-top: 1px solid var(--brd);
     }
     .chip {
       display: inline-flex; align-items: center; gap: 4px;
-      font-size: 11px; font-weight: 500;
-      padding: 4px 10px; border-radius: 100px;
-      border: 1px solid var(--brd);
+      font-size: 11px; font-weight: 500; padding: 4px 10px;
+      border-radius: 100px; border: 1px solid var(--brd);
     }
     .chip.blue { color: var(--accent); background: var(--accent-bg); border-color: transparent; }
     .chip.green { color: var(--success); background: var(--success-bg); border-color: transparent; }
 
-    /* ===== OVERVIEW CARD ===== */
+    /* overview card */
     .overview-card {
-      background: var(--surface);
-      border-radius: 12px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--brd);
-      overflow: hidden;
-      flex: 0 0 auto;
-    }
-    .ov-header {
-      padding: 16px 16px 14px;
-      border-bottom: 1px solid var(--brd);
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .ov-month {
-      font-family: var(--font-display);
-      font-size: 20px; font-weight: 500;
-      color: var(--t1); letter-spacing: -.2px;
-    }
-    .ov-budget {
-      font-family: var(--font-display);
-      font-size: 18px; font-weight: 600;
-      color: var(--accent);
+      background: var(--surface); border-radius: 12px;
+      box-shadow: var(--shadow-md); border: 1px solid var(--brd);
+      overflow: hidden; flex: 0 0 auto;
     }
     .ov-row {
-      display: flex; align-items: flex-start;
-      gap: 10px; padding: 10px 16px;
-      border-bottom: 1px solid var(--brd);
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 16px; border-bottom: 1px solid var(--brd);
     }
     .ov-row:last-child { border-bottom: none; }
-    .ov-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--accent); flex-shrink: 0; margin-top: 6px;
-    }
+    .ov-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 6px; }
     .ov-row-body { flex: 1; }
-    .ov-row-who {
-      font-size: 10px; font-weight: 600; letter-spacing: .3px;
-      text-transform: uppercase; color: var(--t3); margin-bottom: 1px;
-    }
-    .ov-row-what {
-      font-size: 13px; color: var(--t1); line-height: 1.35;
-    }
-    .ov-row-price {
-      font-size: 12px; font-weight: 600; color: var(--accent);
-      flex-shrink: 0; margin-top: 2px;
-    }
+    .ov-row-who { font-size: 10px; font-weight: 600; letter-spacing: .3px; text-transform: uppercase; color: var(--t3); margin-bottom: 1px; }
+    .ov-row-what { font-size: 13px; color: var(--t1); line-height: 1.35; }
+    .ov-row-price { font-size: 12px; font-weight: 600; color: var(--accent); flex-shrink: 0; margin-top: 2px; }
 
-    /* ===== TOTAL CARD ===== */
+    /* total card */
     .total-card {
-      background: var(--surface);
-      border-radius: 12px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--brd);
-      padding: 20px 18px;
-      flex: 0 0 auto;
-      text-align: center;
+      background: var(--surface); border-radius: 12px;
+      box-shadow: var(--shadow-md); border: 1px solid var(--brd);
+      padding: 20px 18px; flex: 0 0 auto; text-align: center;
     }
-    .total-label {
-      font-size: 10px; font-weight: 600; letter-spacing: .5px;
-      text-transform: uppercase; color: var(--t3); margin-bottom: 10px;
-    }
-    .total-amount {
-      font-family: var(--font-display);
-      font-size: 36px; font-weight: 600;
-      color: var(--t1); letter-spacing: -1px;
-      line-height: 1; margin-bottom: 4px;
-    }
-    .total-sub {
-      font-size: 12px; color: var(--t2); margin-bottom: 18px;
-    }
-    .total-row {
-      display: flex; justify-content: space-between;
-      align-items: center; padding: 8px 0;
-      border-top: 1px solid var(--brd);
-    }
+    .total-label { font-size: 10px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: var(--t3); margin-bottom: 10px; }
+    .total-amount { font-family: var(--font-display); font-size: 36px; font-weight: 600; color: var(--t1); letter-spacing: -1px; line-height: 1; margin-bottom: 4px; }
+    .total-sub { font-size: 12px; color: var(--t2); margin-bottom: 18px; }
+    .total-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-top: 1px solid var(--brd); }
     .total-row-label { font-size: 12px; color: var(--t2); }
     .total-row-val { font-size: 13px; font-weight: 600; color: var(--t1); }
 
-    /* ===== INSIGHT ===== */
-    .insight {
-      margin-top: auto; padding-top: 12px;
-    }
+    /* insight */
+    .insight { margin-top: auto; padding-top: 12px; }
     .insight .row {
       display: flex; align-items: flex-start; gap: 10px;
-      background: rgba(40,35,20,.025);
-      border-radius: 10px; padding: 12px 14px;
-      border: 1px solid var(--brd);
+      background: rgba(40,35,20,.025); border-radius: 10px;
+      padding: 12px 14px; border: 1px solid var(--brd);
     }
     .insight .i-ic { font-size: 15px; flex-shrink: 0; line-height: 1.3; }
     .insight .i-text { font-size: 12px; color: var(--t2); line-height: 1.5; }
     .insight .i-text strong { color: var(--t1); font-weight: 600; }
 
-    /* ===== BRAND ===== */
     .brand {
       text-align: center; font-size: 9px; font-weight: 600;
       letter-spacing: 1.5px; color: var(--t3); text-transform: uppercase;
-      padding-top: 12px;
-      padding-bottom: env(safe-area-inset-bottom, 4px);
-      flex-shrink: 0;
+      padding-top: 12px; padding-bottom: env(safe-area-inset-bottom, 4px); flex-shrink: 0;
     }
 
-    /* ===== HERO ===== */
-    .slide.hero {
-      align-items: center; text-align: center;
-      padding: 52px 30px 20px; background: var(--bg);
-    }
-    .hero .logo {
-      font-size: 9px; font-weight: 600; letter-spacing: 3px;
-      text-transform: uppercase; color: var(--t3); margin-bottom: 32px;
-    }
+    /* hero */
+    .slide.hero { align-items: center; text-align: center; padding: 52px 30px 20px; }
+    .hero .logo { font-size: 9px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--t3); margin-bottom: 32px; }
     .hero .ring {
-      width: 110px; height: 110px; border-radius: 50%;
-      border: 2px solid var(--brd);
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
+      width: 110px; height: 110px; border-radius: 50%; border: 2px solid var(--brd);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
       margin-bottom: 28px; position: relative;
     }
-    .hero .ring::before {
-      content: ''; position: absolute; inset: -8px;
-      border-radius: 50%; border: 1px solid rgba(40,35,20,.03);
-    }
-    .hero .ring .big {
-      font-family: var(--font-display);
-      font-size: 26px; font-weight: 600;
-      color: var(--t1); letter-spacing: -1px; line-height: 1;
-    }
-    .hero .ring .small {
-      font-size: 9px; font-weight: 500;
-      color: var(--t2); letter-spacing: .5px; margin-top: 4px;
-    }
-    .hero .t1 {
-      font-family: var(--font-display);
-      font-size: 22px; font-weight: 500;
-      letter-spacing: -.3px; line-height: 1.25;
-      color: var(--t1); margin-bottom: 8px;
-    }
+    .hero .ring::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 1px solid rgba(40,35,20,.03); }
+    .hero .ring .big { font-family: var(--font-display); font-size: 26px; font-weight: 600; color: var(--t1); letter-spacing: -1px; line-height: 1; }
+    .hero .ring .small { font-size: 9px; font-weight: 500; color: var(--t2); letter-spacing: .5px; margin-top: 4px; }
+    .hero .t1 { font-family: var(--font-display); font-size: 22px; font-weight: 500; letter-spacing: -.3px; line-height: 1.25; color: var(--t1); margin-bottom: 8px; }
     .hero .t2 { font-size: 12px; color: var(--t2); letter-spacing: .2px; }
 
-    /* ===== FINAL ===== */
-    .slide.final {
-      align-items: center; text-align: center;
-      padding: 52px 20px 20px; gap: 0;
-    }
-    .final .f-tag {
-      display: inline-block;
-      background: var(--accent-bg); color: var(--accent);
-      font-size: 9px; font-weight: 600; letter-spacing: .4px;
-      text-transform: uppercase; padding: 4px 12px;
-      border-radius: 100px; margin-bottom: 12px;
-    }
-    .final .f-title {
-      font-family: var(--font-display);
-      font-size: 22px; font-weight: 500;
-      letter-spacing: -.3px; color: var(--t1);
-      margin-bottom: 8px; line-height: 1.3;
-    }
-    .final .f-sub {
-      font-size: 13px; color: var(--t2);
-      line-height: 1.55; max-width: 280px;
-    }
-    .final .disclaimer {
-      margin-top: auto; font-size: 12px; color: var(--t3);
-      text-align: center; line-height: 1.55; max-width: 300px;
-    }
-
-    /* ===== MONTH DIVIDER SLIDE ===== */
-    .slide.month-slide {
-      justify-content: center;
-      background: var(--bg);
-    }
-    .month-label {
-      font-size: 9px; font-weight: 600; letter-spacing: 2px;
-      text-transform: uppercase; color: var(--accent);
-      margin-bottom: 12px;
-    }
-    .month-name {
-      font-family: var(--font-display);
-      font-size: 42px; font-weight: 500;
-      color: var(--t1); letter-spacing: -1px;
-      line-height: 1; margin-bottom: 6px;
-    }
-    .month-total {
-      font-size: 14px; color: var(--t2); margin-bottom: 32px;
-    }
+    /* month */
+    .slide.month-slide { justify-content: center; }
+    .month-label { font-size: 9px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    .month-name { font-family: var(--font-display); font-size: 42px; font-weight: 500; color: var(--t1); letter-spacing: -1px; line-height: 1; margin-bottom: 6px; }
+    .month-total { font-size: 14px; color: var(--t2); margin-bottom: 20px; }
     .month-total strong { color: var(--accent); font-weight: 600; }
 
-    /* ===== ANIMATIONS ===== */
-    .slide .card,
-    .slide .mod-card,
-    .slide .overview-card,
-    .slide .total-card,
-    .slide .insight {
-      opacity: 0; transform: translateY(14px);
-    }
-    .slide.visible .card,
-    .slide.visible .mod-card,
-    .slide.visible .overview-card,
-    .slide.visible .total-card {
-      animation: fadeUp .5s var(--ease) .15s forwards;
-    }
-    .slide.visible .insight { animation: fadeUp .5s var(--ease) .3s forwards; }
+    /* final */
+    .slide.final { align-items: center; text-align: center; padding: 52px 20px 20px; gap: 0; }
+    .final .f-tag { display: inline-block; background: var(--accent-bg); color: var(--accent); font-size: 9px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; padding: 4px 12px; border-radius: 100px; margin-bottom: 12px; }
+    .final .f-title { font-family: var(--font-display); font-size: 22px; font-weight: 500; letter-spacing: -.3px; color: var(--t1); margin-bottom: 8px; line-height: 1.3; }
+    .final .f-sub { font-size: 13px; color: var(--t2); line-height: 1.55; max-width: 280px; }
+    .final .disclaimer { margin-top: auto; font-size: 12px; color: var(--t3); text-align: center; line-height: 1.55; max-width: 300px; }
 
-    .slide .slide-tag, .slide .slide-title, .slide .slide-sub {
-      opacity: 0; transform: translateY(8px);
-    }
+    /* animations */
+    .slide .mod-card, .slide .overview-card, .slide .total-card, .slide .insight { opacity: 0; transform: translateY(14px); }
+    .slide.visible .mod-card, .slide.visible .overview-card, .slide.visible .total-card { animation: fadeUp .5s var(--ease) .15s forwards; }
+    .slide.visible .insight { animation: fadeUp .5s var(--ease) .3s forwards; }
+    .slide .slide-tag, .slide .slide-title, .slide .slide-sub { opacity: 0; transform: translateY(8px); }
     .slide.visible .slide-tag { animation: fadeUp .4s var(--ease) 0s forwards; }
     .slide.visible .slide-title { animation: fadeUp .4s var(--ease) .05s forwards; }
     .slide.visible .slide-sub { animation: fadeUp .4s var(--ease) .1s forwards; }
-
-    .slide.hero .logo, .slide.hero .ring,
-    .slide.hero .t1, .slide.hero .t2 {
-      opacity: 0; transform: translateY(10px);
-    }
+    .slide.hero .logo, .slide.hero .ring, .slide.hero .t1, .slide.hero .t2 { opacity: 0; transform: translateY(10px); }
     .slide.hero.visible .logo { animation: fadeUp .5s var(--ease) 0s forwards; }
     .slide.hero.visible .ring { animation: fadeUp .6s var(--ease) .15s forwards; }
     .slide.hero.visible .t1 { animation: fadeUp .5s var(--ease) .3s forwards; }
     .slide.hero.visible .t2 { animation: fadeUp .5s var(--ease) .4s forwards; }
-
-    .slide.month-slide .month-label,
-    .slide.month-slide .month-name,
-    .slide.month-slide .month-total,
-    .slide.month-slide .overview-card {
-      opacity: 0; transform: translateY(10px);
-    }
+    .slide.month-slide .month-label, .slide.month-slide .month-name,
+    .slide.month-slide .month-total, .slide.month-slide .overview-card { opacity: 0; transform: translateY(10px); }
     .slide.month-slide.visible .month-label { animation: fadeUp .4s var(--ease) 0s forwards; }
     .slide.month-slide.visible .month-name { animation: fadeUp .5s var(--ease) .1s forwards; }
     .slide.month-slide.visible .month-total { animation: fadeUp .4s var(--ease) .2s forwards; }
     .slide.month-slide.visible .overview-card { animation: fadeUp .5s var(--ease) .3s forwards; }
-
-    .slide.final .f-tag, .slide.final .f-title,
-    .slide.final .f-sub, .slide.final .disclaimer, .slide.final .brand {
-      opacity: 0; transform: translateY(10px);
-    }
+    .slide.final .f-tag, .slide.final .f-title, .slide.final .f-sub,
+    .slide.final .disclaimer, .slide.final .brand { opacity: 0; transform: translateY(10px); }
     .slide.final.visible .f-tag { animation: fadeUp .5s var(--ease) .1s forwards; }
     .slide.final.visible .f-title { animation: fadeUp .5s var(--ease) .2s forwards; }
     .slide.final.visible .f-sub { animation: fadeUp .5s var(--ease) .3s forwards; }
     .slide.final.visible .disclaimer { animation: fadeUp .4s var(--ease) .5s forwards; }
     .slide.final.visible .brand { animation: fadeUp .4s var(--ease) .6s forwards; }
-
     @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
 <body>
-
 <div class="viewport">
   <div class="progress-bar" id="progress"></div>
   <div class="counter" id="counter"></div>
   <div class="nav-zone left" id="prev"></div>
   <div class="nav-zone right" id="next"></div>
-
   <div class="slides-track" id="track">
 
-    <!-- ====== SLIDE 1 / HERO ====== -->
+    <!-- 1. HERO -->
     <section class="slide hero">
       <div style="flex:1"></div>
       <div class="logo">N ‑ S Y S T E M S</div>
@@ -489,133 +252,87 @@
       <div class="brand">N‑SYSTEMS</div>
     </section>
 
-    <!-- ====== SLIDE 2 / ЦЕЛЬ ====== -->
-    <section class="slide">
-      <div class="slide-tag">Цель программы</div>
-      <div class="slide-title">Управляемость и рост</div>
-      <div class="slide-sub">зачем это нужно бизнесу</div>
-
-      <div class="card">
-        <div class="kicker">фокус</div>
-        <div class="h1">Повышение управляемости в условиях высокой операционной нагрузки</div>
-        <div class="lead">
-          Руководители работают <strong>быстрее и увереннее</strong> — меньше авралов, меньше ручного контроля, больше делегирования.<br><br>
-          Сотрудники понимают задачи и <strong>выполняют их с первого раза.</strong>
-        </div>
-      </div>
-
-      <div class="insight">
-        <div class="row">
-          <div class="i-ic">🎯</div>
-          <div class="i-text">Каждый модуль заканчивается <strong>конкретным внедрением</strong> в работу — не теория, а практика</div>
-        </div>
-      </div>
-
-      <div class="brand">N‑SYSTEMS</div>
-    </section>
-
-    <!-- ====== SLIDE 3 / МАЙ ОБЗОР ====== -->
+    <!-- 2. МАЙ ОБЗОР -->
     <section class="slide month-slide">
       <div class="month-label">период</div>
       <div class="month-name">Май</div>
-      <div class="month-total">5 активностей · бюджет <strong>167 000 ₽</strong></div>
-
+      <div class="month-total">3 активности · бюджет <strong>79 000 ₽</strong></div>
       <div class="overview-card">
         <div class="ov-row">
           <div class="ov-dot"></div>
           <div class="ov-row-body">
             <div class="ov-row-who">Все сотрудники</div>
-            <div class="ov-row-what">МК «Управление изменениями»</div>
+            <div class="ov-row-what">МК «Управление изменениями в текучей современности»</div>
           </div>
           <div class="ov-row-price">23 000 ₽</div>
         </div>
         <div class="ov-row">
           <div class="ov-dot"></div>
           <div class="ov-row-body">
-            <div class="ov-row-who">Руководители</div>
-            <div class="ov-row-what">МК «Узкое горлышко»</div>
+            <div class="ov-row-who">Руководители отделов и направлений</div>
+            <div class="ov-row-what">МК «Как не быть узким горлышком»</div>
           </div>
           <div class="ov-row-price">28 000 ₽</div>
         </div>
         <div class="ov-row">
           <div class="ov-dot"></div>
           <div class="ov-row-body">
-            <div class="ov-row-who">Линейные рук. / резерв</div>
+            <div class="ov-row-who">Линейные руководители / главспецы</div>
             <div class="ov-row-what">МК «Работа с задачей»</div>
           </div>
           <div class="ov-row-price">28 000 ₽</div>
         </div>
-        <div class="ov-row">
-          <div class="ov-dot"></div>
-          <div class="ov-row-body">
-            <div class="ov-row-who">Команда ЭнС</div>
-            <div class="ov-row-what">Командная сессия</div>
-          </div>
-          <div class="ov-row-price">53 000 ₽</div>
-        </div>
-        <div class="ov-row">
-          <div class="ov-dot"></div>
-          <div class="ov-row-body">
-            <div class="ov-row-who">Коучинг</div>
-            <div class="ov-row-what">5 слотов · индивидуально</div>
-          </div>
-          <div class="ov-row-price">35 000 ₽</div>
-        </div>
       </div>
     </section>
 
-    <!-- ====== SLIDE 4 / МАЙ — МК 1 Все ====== -->
+    <!-- 3. МАЙ — МК 1 Все -->
     <section class="slide">
-      <div class="slide-tag">Май · активность 1 из 5</div>
+      <div class="slide-tag">Май · активность 1 из 3</div>
       <div class="slide-title">Управление изменениями</div>
       <div class="slide-sub">мастер-класс · 2 часа</div>
-
       <div class="mod-card">
         <div class="mod-header">
           <div class="mod-audience">👥 Все сотрудники</div>
-          <div class="mod-title">Как прокачать адаптивность в эпоху турбулентности</div>
+          <div class="mod-title">Как адаптироваться и вывозить в текучей современности</div>
         </div>
         <div class="mod-rows">
           <div class="mod-row">
             <div class="mod-row-ic ic-blue">📋</div>
             <div class="mod-row-body">
               <div class="mod-row-label">Содержание</div>
-              <div class="mod-row-value">Продуктивность в хаосе; ловушки мышления; факторы устойчивости; PERMA</div>
+              <div class="mod-row-value">Продуктивность в эпоху хаоса; ловушки мышления; факторы устойчивости; PERMA</div>
             </div>
           </div>
           <div class="mod-row">
             <div class="mod-row-ic ic-green">✅</div>
             <div class="mod-row-body">
               <div class="mod-row-label">Бизнес-задача</div>
-              <div class="mod-row-value">Снижение сопротивления изменениям; сохранение производительности</div>
+              <div class="mod-row-value">Снижение сопротивления изменениям; сохранение производительности несмотря на сложности</div>
             </div>
           </div>
         </div>
         <div class="chips">
-          <div class="chip blue">📅 20 мая</div>
+          <div class="chip blue">📅 Май</div>
           <div class="chip green">💰 23 000 ₽</div>
         </div>
       </div>
-
       <div class="insight">
         <div class="row">
           <div class="i-ic">📊</div>
-          <div class="i-text">После МК: каждый фиксирует <strong>1 изменение</strong> в своей работе. Контроль через 2 недели</div>
+          <div class="i-text">После МК: каждый фиксирует <strong>1 изменение</strong> в своей работе. Опрос через 2 недели: внедрил / не внедрил, что помешало</div>
         </div>
       </div>
-
       <div class="brand">N‑SYSTEMS</div>
     </section>
 
-    <!-- ====== SLIDE 5 / МАЙ — МК 2 Руководители ====== -->
+    <!-- 4. МАЙ — МК 2 Руководители -->
     <section class="slide">
-      <div class="slide-tag">Май · активность 2 из 5</div>
+      <div class="slide-tag">Май · активность 2 из 3</div>
       <div class="slide-title">Узкое горлышко</div>
       <div class="slide-sub">мастер-класс · 2,5 часа</div>
-
       <div class="mod-card">
         <div class="mod-header">
-          <div class="mod-audience">🏆 Руководители</div>
+          <div class="mod-audience">🏆 Руководители отделов и направлений</div>
           <div class="mod-title">Как не тащить всё на себе и перестать быть узким местом</div>
         </div>
         <div class="mod-rows">
@@ -623,7 +340,7 @@
             <div class="mod-row-ic ic-blue">📋</div>
             <div class="mod-row-body">
               <div class="mod-row-label">Содержание</div>
-              <div class="mod-row-value">Диагностика; карта решений; делегирование; создание альтернативы себе</div>
+              <div class="mod-row-value">Диагностика проблематик; карта решений; делегирование; тандем с заместителем</div>
             </div>
           </div>
           <div class="mod-row">
@@ -635,30 +352,27 @@
           </div>
         </div>
         <div class="chips">
-          <div class="chip blue">📅 22 мая</div>
+          <div class="chip blue">📅 Май</div>
           <div class="chip green">💰 28 000 ₽</div>
         </div>
       </div>
-
       <div class="insight">
         <div class="row">
           <div class="i-ic">📊</div>
-          <div class="i-text">После МК: фиксируют <strong>1–2 задачи для делегирования</strong>. Метрика: % задач, не вернувшихся к руководителю</div>
+          <div class="i-text">После МК: фиксируют <strong>1–2 задачи для делегирования</strong>. Опрос через 2–3 недели — контроль результата</div>
         </div>
       </div>
-
       <div class="brand">N‑SYSTEMS</div>
     </section>
 
-    <!-- ====== SLIDE 6 / МАЙ — МК 3 Линейные ====== -->
+    <!-- 5. МАЙ — МК 3 Линейные -->
     <section class="slide">
-      <div class="slide-tag">Май · активность 3 из 5</div>
+      <div class="slide-tag">Май · активность 3 из 3</div>
       <div class="slide-title">Работа с задачей</div>
       <div class="slide-sub">мастер-класс · 2,5 часа</div>
-
       <div class="mod-card">
         <div class="mod-header">
-          <div class="mod-audience">🌱 Линейные рук. / кадровый резерв</div>
+          <div class="mod-audience">🌱 Линейные руководители / главспецы</div>
           <div class="mod-title">Формат задачи: шаги, результат, критерии</div>
         </div>
         <div class="mod-rows">
@@ -673,32 +387,198 @@
             <div class="mod-row-ic ic-green">✅</div>
             <div class="mod-row-body">
               <div class="mod-row-label">Бизнес-задача</div>
-              <div class="mod-row-value">Повышение качества выполнения задач; снижение возвратов</div>
+              <div class="mod-row-value">Повышение качества выполнения задач; развиваем кадровый резерв заранее</div>
             </div>
           </div>
         </div>
         <div class="chips">
-          <div class="chip blue">📅 27 мая</div>
+          <div class="chip blue">📅 Май</div>
           <div class="chip green">💰 28 000 ₽</div>
         </div>
       </div>
-
       <div class="insight">
         <div class="row">
           <div class="i-ic">📊</div>
-          <div class="i-text">После МК: фиксация <strong>1 задачи в новом формате</strong>. Метрика: снижение уточнений и возвратов</div>
+          <div class="i-text">После МК: фиксация <strong>1 задачи в новом формате</strong>. Опрос через 2 недели — снижение уточнений и возвратов</div>
         </div>
       </div>
-
       <div class="brand">N‑SYSTEMS</div>
     </section>
 
-    <!-- ====== SLIDE 7 / МАЙ — Командная сессия ЭнС ====== -->
+    <!-- 6. ИЮНЬ ОБЗОР -->
+    <section class="slide month-slide">
+      <div class="month-label">период</div>
+      <div class="month-name">Июнь</div>
+      <div class="month-total">4 активности · бюджет <strong>140 000 ₽</strong></div>
+      <div class="overview-card">
+        <div class="ov-row">
+          <div class="ov-dot"></div>
+          <div class="ov-row-body">
+            <div class="ov-row-who">Все сотрудники</div>
+            <div class="ov-row-what">МК открытая тема (по опросу)</div>
+          </div>
+          <div class="ov-row-price">23 000 ₽</div>
+        </div>
+        <div class="ov-row">
+          <div class="ov-dot"></div>
+          <div class="ov-row-body">
+            <div class="ov-row-who">Руководители отделов и направлений</div>
+            <div class="ov-row-what">МК «Контроль без тотального контроля»</div>
+          </div>
+          <div class="ov-row-price">28 000 ₽</div>
+        </div>
+        <div class="ov-row">
+          <div class="ov-dot"></div>
+          <div class="ov-row-body">
+            <div class="ov-row-who">Линейные руководители / главспецы</div>
+            <div class="ov-row-what">МК «Принятие решений в работе»</div>
+          </div>
+          <div class="ov-row-price">28 000 ₽</div>
+        </div>
+        <div class="ov-row">
+          <div class="ov-dot"></div>
+          <div class="ov-row-body">
+            <div class="ov-row-who">Команда ЭнС</div>
+            <div class="ov-row-what">Командная сессия</div>
+          </div>
+          <div class="ov-row-price">53 000 ₽</div>
+        </div>
+        <div class="ov-row">
+          <div class="ov-dot"></div>
+          <div class="ov-row-body">
+            <div class="ov-row-who">Команда ЛУЧ</div>
+            <div class="ov-row-what">МК «Система OKR»</div>
+          </div>
+          <div class="ov-row-price">31 000 ₽</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ИЮНЬ — Все сотрудники открытая тема -->
     <section class="slide">
-      <div class="slide-tag">Май · активность 4 из 5</div>
+      <div class="slide-tag">Июнь · активность 1 из 5</div>
+      <div class="slide-title">Открытая тема</div>
+      <div class="slide-sub">мастер-класс · 2 часа</div>
+      <div class="mod-card">
+        <div class="mod-header">
+          <div class="mod-audience">👥 Все сотрудники</div>
+          <div class="mod-title">Тема — по результатам открытого опроса сотрудников</div>
+        </div>
+        <div class="mod-rows">
+          <div class="mod-row">
+            <div class="mod-row-ic ic-blue">📋</div>
+            <div class="mod-row-body">
+              <div class="mod-row-label">Содержание</div>
+              <div class="mod-row-value">Определяется через опрос — команда сама выбирает приоритет</div>
+            </div>
+          </div>
+          <div class="mod-row">
+            <div class="mod-row-ic ic-green">✅</div>
+            <div class="mod-row-body">
+              <div class="mod-row-label">Бизнес-задача</div>
+              <div class="mod-row-value">Повышение вовлечённости и лояльности; команда чувствует, что её слышат</div>
+            </div>
+          </div>
+        </div>
+        <div class="chips">
+          <div class="chip blue">📅 Июнь</div>
+          <div class="chip green">💰 23 000 ₽</div>
+        </div>
+      </div>
+      <div class="insight">
+        <div class="row">
+          <div class="i-ic">📊</div>
+          <div class="i-text">Опрос через 2 недели: уровень вовлечённости, <strong>% откликов</strong></div>
+        </div>
+      </div>
+      <div class="brand">N‑SYSTEMS</div>
+    </section>
+
+    <!-- 8. ИЮНЬ — Руководители контроль -->
+    <section class="slide">
+      <div class="slide-tag">Июнь · активность 2 из 5</div>
+      <div class="slide-title">Контроль без контроля</div>
+      <div class="slide-sub">мастер-класс · 2,5 часа</div>
+      <div class="mod-card">
+        <div class="mod-header">
+          <div class="mod-audience">🏆 Руководители отделов и направлений</div>
+          <div class="mod-title">Диалоги о результативности вместо тотального контроля</div>
+        </div>
+        <div class="mod-rows">
+          <div class="mod-row">
+            <div class="mod-row-ic ic-blue">📋</div>
+            <div class="mod-row-body">
+              <div class="mod-row-label">Содержание</div>
+              <div class="mod-row-value">Диагностика контроля; матрица контроля; диалоги о результативности</div>
+            </div>
+          </div>
+          <div class="mod-row">
+            <div class="mod-row-ic ic-green">✅</div>
+            <div class="mod-row-body">
+              <div class="mod-row-label">Бизнес-задача</div>
+              <div class="mod-row-value">Снижение микроменеджмента; оптимизация времени руководителя</div>
+            </div>
+          </div>
+        </div>
+        <div class="chips">
+          <div class="chip blue">📅 Июнь</div>
+          <div class="chip green">💰 28 000 ₽</div>
+        </div>
+      </div>
+      <div class="insight">
+        <div class="row">
+          <div class="i-ic">📊</div>
+          <div class="i-text">После МК: настройка <strong>контрольных точек по 1 процессу</strong>. Метрика: снижение ручных проверок и переделок</div>
+        </div>
+      </div>
+      <div class="brand">N‑SYSTEMS</div>
+    </section>
+
+    <!-- 9. ИЮНЬ — Линейные принятие решений -->
+    <section class="slide">
+      <div class="slide-tag">Июнь · активность 3 из 5</div>
+      <div class="slide-title">Принятие решений</div>
+      <div class="slide-sub">мастер-класс · 2,5 часа</div>
+      <div class="mod-card">
+        <div class="mod-header">
+          <div class="mod-audience">🌱 Линейные руководители / главспецы</div>
+          <div class="mod-title">Типы решений, последствия, внедрение в практику</div>
+        </div>
+        <div class="mod-rows">
+          <div class="mod-row">
+            <div class="mod-row-ic ic-blue">📋</div>
+            <div class="mod-row-body">
+              <div class="mod-row-label">Содержание</div>
+              <div class="mod-row-value">Типы решений; работа с последствиями; внедрение решений в практику</div>
+            </div>
+          </div>
+          <div class="mod-row">
+            <div class="mod-row-ic ic-green">✅</div>
+            <div class="mod-row-body">
+              <div class="mod-row-label">Бизнес-задача</div>
+              <div class="mod-row-value">Ускорение принятия решений; повышение дисциплины исполнения</div>
+            </div>
+          </div>
+        </div>
+        <div class="chips">
+          <div class="chip blue">📅 Июнь</div>
+          <div class="chip green">💰 28 000 ₽</div>
+        </div>
+      </div>
+      <div class="insight">
+        <div class="row">
+          <div class="i-ic">📊</div>
+          <div class="i-text">После МК: реализация <strong>1 решения в работе</strong>. Опрос — снижение «зависших» задач</div>
+        </div>
+      </div>
+      <div class="brand">N‑SYSTEMS</div>
+    </section>
+
+    <!-- 10. ИЮНЬ — Командная сессия ЭнС -->
+    <section class="slide">
+      <div class="slide-tag">Июнь · активность 4 из 5</div>
       <div class="slide-title">Командная сессия</div>
       <div class="slide-sub">4–6 часов · команда ЭнС</div>
-
       <div class="mod-card">
         <div class="mod-header">
           <div class="mod-audience">⚡ Команда ЭнС · Сергей Андрущенко</div>
@@ -721,249 +601,24 @@
           </div>
         </div>
         <div class="chips">
-          <div class="chip blue">📅 Май</div>
+          <div class="chip blue">📅 Июнь</div>
           <div class="chip green">💰 53 000 ₽</div>
         </div>
       </div>
-
       <div class="insight">
         <div class="row">
           <div class="i-ic">📊</div>
-          <div class="i-text">После сессии: фиксация <strong>3–5 решений</strong>. Проверка выполнения через 2–3 недели</div>
+          <div class="i-text">После сессии: фиксация <strong>3–5 решений и договорённостей</strong>. Контроль через 2–3 недели</div>
         </div>
       </div>
-
       <div class="brand">N‑SYSTEMS</div>
     </section>
 
-    <!-- ====== SLIDE 8 / МАЙ — Коучинг ====== -->
+    <!-- 11. ИЮНЬ — OKR ЛУЧ -->
     <section class="slide">
-      <div class="slide-tag">Май · активность 5 из 5</div>
-      <div class="slide-title">Коучинг</div>
-      <div class="slide-sub">5 слотов в месяц · индивидуально</div>
-
-      <div class="mod-card">
-        <div class="mod-header">
-          <div class="mod-audience">🎯 Ключевые сотрудники</div>
-          <div class="mod-title">Индивидуальная работа с управленческим мышлением</div>
-        </div>
-        <div class="mod-rows">
-          <div class="mod-row">
-            <div class="mod-row-ic ic-blue">📋</div>
-            <div class="mod-row-body">
-              <div class="mod-row-label">Содержание</div>
-              <div class="mod-row-value">Индивидуальная работа под конкретный запрос участника</div>
-            </div>
-          </div>
-          <div class="mod-row">
-            <div class="mod-row-ic ic-green">✅</div>
-            <div class="mod-row-body">
-              <div class="mod-row-label">Бизнес-задача</div>
-              <div class="mod-row-value">Развитие управленческого мышления; превентивная работа по конфликтам, увольнениям, кадровому резерву</div>
-            </div>
-          </div>
-        </div>
-        <div class="chips">
-          <div class="chip blue">📅 Май–июнь</div>
-          <div class="chip green">💰 35 000 ₽/мес</div>
-        </div>
-      </div>
-
-      <div class="insight">
-        <div class="row">
-          <div class="i-ic">📊</div>
-          <div class="i-text">Контроль: <strong>фиксация запроса и результата</strong> по каждому участнику после каждой сессии</div>
-        </div>
-      </div>
-
-      <div class="brand">N‑SYSTEMS</div>
-    </section>
-
-    <!-- ====== SLIDE 9 / ИЮНЬ ОБЗОР ====== -->
-    <section class="slide month-slide">
-      <div class="month-label">период</div>
-      <div class="month-name">Июнь</div>
-      <div class="month-total">5 активностей · бюджет <strong>145 000 ₽</strong></div>
-
-      <div class="overview-card">
-        <div class="ov-row">
-          <div class="ov-dot"></div>
-          <div class="ov-row-body">
-            <div class="ov-row-who">Руководители</div>
-            <div class="ov-row-what">МК «Контроль без тотального контроля»</div>
-          </div>
-          <div class="ov-row-price">28 000 ₽</div>
-        </div>
-        <div class="ov-row">
-          <div class="ov-dot"></div>
-          <div class="ov-row-body">
-            <div class="ov-row-who">Линейные рук. / резерв</div>
-            <div class="ov-row-what">МК «Принятие решений»</div>
-          </div>
-          <div class="ov-row-price">28 000 ₽</div>
-        </div>
-        <div class="ov-row">
-          <div class="ov-dot"></div>
-          <div class="ov-row-body">
-            <div class="ov-row-who">Все сотрудники</div>
-            <div class="ov-row-what">МК открытая тема (по опросу)</div>
-          </div>
-          <div class="ov-row-price">23 000 ₽</div>
-        </div>
-        <div class="ov-row">
-          <div class="ov-dot"></div>
-          <div class="ov-row-body">
-            <div class="ov-row-who">Команда ЛУЧ</div>
-            <div class="ov-row-what">МК «Система OKR»</div>
-          </div>
-          <div class="ov-row-price">31 000 ₽</div>
-        </div>
-        <div class="ov-row">
-          <div class="ov-dot"></div>
-          <div class="ov-row-body">
-            <div class="ov-row-who">Коучинг</div>
-            <div class="ov-row-what">5 слотов · индивидуально</div>
-          </div>
-          <div class="ov-row-price">35 000 ₽</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====== SLIDE 10 / ИЮНЬ — МК 1 Руководители ====== -->
-    <section class="slide">
-      <div class="slide-tag">Июнь · активность 1 из 5</div>
-      <div class="slide-title">Контроль без контроля</div>
-      <div class="slide-sub">мастер-класс · 2,5 часа</div>
-
-      <div class="mod-card">
-        <div class="mod-header">
-          <div class="mod-audience">🏆 Руководители</div>
-          <div class="mod-title">Диалоги о результативности вместо тотального контроля</div>
-        </div>
-        <div class="mod-rows">
-          <div class="mod-row">
-            <div class="mod-row-ic ic-blue">📋</div>
-            <div class="mod-row-body">
-              <div class="mod-row-label">Содержание</div>
-              <div class="mod-row-value">Диагностика контроля; матрица контроля; диалоги о результативности</div>
-            </div>
-          </div>
-          <div class="mod-row">
-            <div class="mod-row-ic ic-green">✅</div>
-            <div class="mod-row-body">
-              <div class="mod-row-label">Бизнес-задача</div>
-              <div class="mod-row-value">Снижение микроменеджмента; освобождение времени руководителя</div>
-            </div>
-          </div>
-        </div>
-        <div class="chips">
-          <div class="chip blue">📅 11 июня</div>
-          <div class="chip green">💰 28 000 ₽</div>
-        </div>
-      </div>
-
-      <div class="insight">
-        <div class="row">
-          <div class="i-ic">📊</div>
-          <div class="i-text">После МК: настройка <strong>контрольных точек по 1 процессу</strong>. Метрика: снижение ручных проверок и переделок</div>
-        </div>
-      </div>
-
-      <div class="brand">N‑SYSTEMS</div>
-    </section>
-
-    <!-- ====== SLIDE 11 / ИЮНЬ — МК 2 Линейные ====== -->
-    <section class="slide">
-      <div class="slide-tag">Июнь · активность 2 из 5</div>
-      <div class="slide-title">Принятие решений</div>
-      <div class="slide-sub">мастер-класс · 2,5 часа</div>
-
-      <div class="mod-card">
-        <div class="mod-header">
-          <div class="mod-audience">🌱 Линейные рук. / кадровый резерв</div>
-          <div class="mod-title">Типы решений, последствия, внедрение в работу</div>
-        </div>
-        <div class="mod-rows">
-          <div class="mod-row">
-            <div class="mod-row-ic ic-blue">📋</div>
-            <div class="mod-row-body">
-              <div class="mod-row-label">Содержание</div>
-              <div class="mod-row-value">Типы решений; работа с последствиями; внедрение решений в практику</div>
-            </div>
-          </div>
-          <div class="mod-row">
-            <div class="mod-row-ic ic-green">✅</div>
-            <div class="mod-row-body">
-              <div class="mod-row-label">Бизнес-задача</div>
-              <div class="mod-row-value">Ускорение принятия решений; повышение дисциплины исполнения</div>
-            </div>
-          </div>
-        </div>
-        <div class="chips">
-          <div class="chip blue">📅 15 июня</div>
-          <div class="chip green">💰 28 000 ₽</div>
-        </div>
-      </div>
-
-      <div class="insight">
-        <div class="row">
-          <div class="i-ic">📊</div>
-          <div class="i-text">После МК: реализация <strong>1 решения в работе</strong>. Метрика: снижение «зависших» задач</div>
-        </div>
-      </div>
-
-      <div class="brand">N‑SYSTEMS</div>
-    </section>
-
-    <!-- ====== SLIDE 12 / ИЮНЬ — МК 3 Все ====== -->
-    <section class="slide">
-      <div class="slide-tag">Июнь · активность 3 из 5</div>
-      <div class="slide-title">Открытая тема</div>
-      <div class="slide-sub">мастер-класс · 2 часа</div>
-
-      <div class="mod-card">
-        <div class="mod-header">
-          <div class="mod-audience">👥 Все сотрудники</div>
-          <div class="mod-title">Тема — по результатам открытого опроса сотрудников</div>
-        </div>
-        <div class="mod-rows">
-          <div class="mod-row">
-            <div class="mod-row-ic ic-blue">📋</div>
-            <div class="mod-row-body">
-              <div class="mod-row-label">Содержание</div>
-              <div class="mod-row-value">Определяется через опрос — команда сама выбирает приоритет</div>
-            </div>
-          </div>
-          <div class="mod-row">
-            <div class="mod-row-ic ic-green">✅</div>
-            <div class="mod-row-body">
-              <div class="mod-row-label">Бизнес-задача</div>
-              <div class="mod-row-value">Повышение вовлечённости; команда чувствует, что её слышат</div>
-            </div>
-          </div>
-        </div>
-        <div class="chips">
-          <div class="chip blue">📅 25 июня</div>
-          <div class="chip green">💰 23 000 ₽</div>
-        </div>
-      </div>
-
-      <div class="insight">
-        <div class="row">
-          <div class="i-ic">📊</div>
-          <div class="i-text">После МК: фиксация <strong>1 идеи к применению</strong>. Метрика: уровень вовлечённости, % откликов</div>
-        </div>
-      </div>
-
-      <div class="brand">N‑SYSTEMS</div>
-    </section>
-
-    <!-- ====== SLIDE 13 / ИЮНЬ — OKR ЛУЧ ====== -->
-    <section class="slide">
-      <div class="slide-tag">Июнь · активность 4 из 5</div>
+      <div class="slide-tag">Июнь · активность 5 из 5</div>
       <div class="slide-title">Система OKR</div>
       <div class="slide-sub">мастер-класс · 2,5 часа · команда ЛУЧ</div>
-
       <div class="mod-card">
         <div class="mod-header">
           <div class="mod-audience">⚡ Команда ЛУЧ</div>
@@ -986,103 +641,55 @@
           </div>
         </div>
         <div class="chips">
-          <div class="chip blue">📅 16 июня</div>
+          <div class="chip blue">📅 Июнь</div>
           <div class="chip green">💰 31 000 ₽</div>
         </div>
       </div>
-
       <div class="insight">
         <div class="row">
           <div class="i-ic">📊</div>
           <div class="i-text">После МК: формирование <strong>1 OKR</strong>. Проверка выполнения через 1 месяц</div>
         </div>
       </div>
-
       <div class="brand">N‑SYSTEMS</div>
     </section>
 
-    <!-- ====== SLIDE 14 / ИЮНЬ — Коучинг ====== -->
-    <section class="slide">
-      <div class="slide-tag">Июнь · активность 5 из 5</div>
-      <div class="slide-title">Коучинг</div>
-      <div class="slide-sub">5 слотов в месяц · индивидуально</div>
-
-      <div class="mod-card">
-        <div class="mod-header">
-          <div class="mod-audience">🎯 Ключевые сотрудники</div>
-          <div class="mod-title">Продолжение индивидуальной работы с управленческим мышлением</div>
-        </div>
-        <div class="mod-rows">
-          <div class="mod-row">
-            <div class="mod-row-ic ic-blue">📋</div>
-            <div class="mod-row-body">
-              <div class="mod-row-label">Содержание</div>
-              <div class="mod-row-value">Индивидуальная работа под конкретный запрос участника</div>
-            </div>
-          </div>
-          <div class="mod-row">
-            <div class="mod-row-ic ic-green">✅</div>
-            <div class="mod-row-body">
-              <div class="mod-row-label">Бизнес-задача</div>
-              <div class="mod-row-value">Развитие управленческого мышления; превентивная работа по конфликтам, увольнениям, кадровому резерву</div>
-            </div>
-          </div>
-        </div>
-        <div class="chips">
-          <div class="chip blue">📅 Июнь</div>
-          <div class="chip green">💰 35 000 ₽</div>
-        </div>
-      </div>
-
-      <div class="insight">
-        <div class="row">
-          <div class="i-ic">📊</div>
-          <div class="i-text">Контроль: <strong>фиксация запроса и результата</strong> по каждому участнику после каждой сессии</div>
-        </div>
-      </div>
-
-      <div class="brand">N‑SYSTEMS</div>
-    </section>
-
-    <!-- ====== SLIDE 15 / ИТОГОВЫЙ БЮДЖЕТ ====== -->
+    <!-- 12. ИТОГОВЫЙ БЮДЖЕТ -->
     <section class="slide">
       <div class="slide-tag">Итого · май–июнь 2026</div>
       <div class="slide-title">Бюджет программы</div>
       <div class="slide-sub">полная картина по двум месяцам</div>
-
       <div class="total-card">
         <div class="total-label">общий бюджет</div>
-        <div class="total-amount">312 000 ₽</div>
+        <div class="total-amount">219 000 ₽</div>
         <div class="total-sub">май + июнь 2026</div>
         <div class="total-row">
-          <div class="total-row-label">Май</div>
-          <div class="total-row-val">167 000 ₽</div>
+          <div class="total-row-label">Май · 3 активности</div>
+          <div class="total-row-val">79 000 ₽</div>
         </div>
         <div class="total-row">
-          <div class="total-row-label">Июнь</div>
-          <div class="total-row-val">145 000 ₽</div>
+          <div class="total-row-label">Июнь · 5 активностей</div>
+          <div class="total-row-val">140 000 ₽</div>
         </div>
         <div class="total-row">
-          <div class="total-row-label">Активностей всего</div>
-          <div class="total-row-val">10</div>
+          <div class="total-row-label">Коучинг / модерация</div>
+          <div class="total-row-val">в плане</div>
         </div>
         <div class="total-row">
           <div class="total-row-label">Охват</div>
           <div class="total-row-val">все уровни команды</div>
         </div>
       </div>
-
       <div class="insight">
         <div class="row">
           <div class="i-ic">💡</div>
           <div class="i-text">Каждый рубль бюджета — <strong>конкретная бизнес-задача</strong> и измеримый результат внедрения</div>
         </div>
       </div>
-
       <div class="brand">N‑SYSTEMS</div>
     </section>
 
-    <!-- ====== SLIDE 16 / ФИНАЛ ====== -->
+    <!-- 13. ФИНАЛ -->
     <section class="slide final">
       <div style="flex:1"></div>
       <div class="f-tag">программа готова к запуску</div>
@@ -1093,8 +700,8 @@
       <div class="brand">N‑SYSTEMS · HR · 2026</div>
     </section>
 
-  </div><!-- /slides-track -->
-</div><!-- /viewport -->
+  </div>
+</div>
 
 <script>
   const track = document.getElementById('track');
@@ -1127,7 +734,6 @@
 
   document.getElementById('next').addEventListener('click', next);
   document.getElementById('prev').addEventListener('click', prev);
-
   document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' || e.key === ' ') next();
     if (e.key === 'ArrowLeft') prev();
